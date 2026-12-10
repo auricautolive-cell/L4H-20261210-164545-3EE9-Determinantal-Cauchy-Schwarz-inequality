@@ -3,13 +3,11 @@ import Target
 open Matrix Module Set
 open scoped BigOperators ComplexConjugate
 
-noncomputable section
-
-private def exteriorBasis (d k : ℕ) :
+private noncomputable def exteriorBasis (d k : ℕ) :
     Basis (powersetCard (Fin d) k) ℂ (⋀[ℂ]^k (Fin d → ℂ)) :=
   (Pi.basisFun ℂ (Fin d)).exteriorPower k
 
-private def compoundMatrix {m n : ℕ} (k : ℕ) (A : Matrix (Fin m) (Fin n) ℂ) :
+private noncomputable def compoundMatrix {m n : ℕ} (k : ℕ) (A : Matrix (Fin m) (Fin n) ℂ) :
     Matrix (powersetCard (Fin m) k) (powersetCard (Fin n) k) ℂ :=
   LinearMap.toMatrix (exteriorBasis n k) (exteriorBasis m k) (exteriorPower.map k A.toLin')
 
@@ -44,7 +42,7 @@ private theorem compoundMatrix_adjoint {m n k : ℕ} (A : Matrix (Fin m) (Fin n)
     ← Matrix.det_conjTranspose]
   congr 1
 
-private def fullRows (k : ℕ) : powersetCard (Fin k) k :=
+private noncomputable def fullRows (k : ℕ) : powersetCard (Fin k) k :=
   powersetCard.ofFinEmbEquiv (OrderIso.refl (Fin k)).toOrderEmbedding
 
 private theorem compoundMatrix_full {k : ℕ} (A : Matrix (Fin k) (Fin k) ℂ) :
