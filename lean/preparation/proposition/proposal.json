@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all $m,k\\ge0$ and all $U,V\\in\\mathbb C^{m\\times k}$, $|\\det(U^*V)|^2\\le\\det(U^*U)\\,\\det(V^*V)$. The right side is a product of real nonnegative Gram determinants. The cases $k=0$ (all determinants equal $1$) and $k>m$ (all three vanish) are included.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Lemma 2 (note.tex): for U, V ∈ ℂ^{m×k},\n-- |det(U*V)|^2 ≤ det(U*U) det(V*V).\n-- The Gram determinants det(U*U), det(V*V) are real and nonnegative; we use\n-- their real parts.\ndef wishpool_target_prop : Prop :=\n  ∀ (m k : ℕ) (U V : Matrix (Fin m) (Fin k) ℂ),\n    ‖(U.conjTranspose * V).det‖ ^ 2 ≤\n      ((U.conjTranspose * U).det).re * ((V.conjTranspose * V).det).re\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-76ea39780584026521c01c299eb5e228903fdadd",
+  "reading": {
+    "en": {
+      "contribution": "Expand $\\det(U^*V)$ with the Cauchy-Binet formula as a sum over $k$-subsets of rows of products of minors of $\\overline U$ and $V$, then apply the ordinary Cauchy-Schwarz inequality to this sum. Cauchy-Binet expresses $\\det(U^*U)$ and $\\det(V^*V)$ as the corresponding sums of squared moduli.",
+      "credit": "Classical determinant form of Cauchy-Schwarz; the proof in the note is by Haobo Ma and Wenlin Zhang, via Cauchy-Binet.",
+      "motivation": "It is the determinant analogue of the Cauchy-Schwarz inequality $|\\langle u,v\\rangle|^2\\le\\|u\\|^2\\|v\\|^2$ and is the key step in proving the main bound for $A^*B+B^*A$.",
+      "statement": "For all $m,k\\ge0$ and all $U,V\\in\\mathbb C^{m\\times k}$, $|\\det(U^*V)|^2\\le\\det(U^*U)\\,\\det(V^*V)$. The right side is a product of real nonnegative Gram determinants. The cases $k=0$ (all determinants equal $1$) and $k>m$ (all three vanish) are included.",
+      "title": "Determinantal Cauchy-Schwarz inequality"
+    },
+    "zh": {
+      "contribution": "用 Cauchy-Binet 公式把 $\\det(U^*V)$ 展开为对 $k$ 元行子集的 $\\overline U$ 与 $V$ 的子式乘积之和,再对该和应用普通 Cauchy-Schwarz 不等式。由 Cauchy-Binet,$\\det(U^*U)$ 与 $\\det(V^*V)$ 分别是相应的模平方和。",
+      "credit": "经典的行列式形式 Cauchy-Schwarz;文中的证明由 Haobo Ma 与 Wenlin Zhang 通过 Cauchy-Binet 给出。",
+      "motivation": "这是 Cauchy-Schwarz 不等式 $|\\langle u,v\\rangle|^2\\le\\|u\\|^2\\|v\\|^2$ 的行列式类比,是证明 $A^*B+B^*A$ 主要不等式的关键一步。",
+      "statement": "对所有 $m,k\\ge0$ 及 $U,V\\in\\mathbb C^{m\\times k}$,有 $|\\det(U^*V)|^2\\le\\det(U^*U)\\,\\det(V^*V)$。右端是实的非负 Gram 行列式之积。包含 $k=0$(所有行列式为 $1$)与 $k>m$(三者均为 $0$)的情形。",
+      "title": "行列式型 Cauchy-Schwarz 不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164545-3EE9-Determinantal-Cauchy-Schwarz-inequality",
+  "review_scope": {
+    "boundary_cases": "$k>m$: all three determinants vanish (equality). $k=0$: all determinants are 1 (equality). Both included.",
+    "correspondence": {
+      "conclusion": "$|\\det(U^*V)|^2\\le\\det(U^*U)\\det(V^*V)$ (the right side is a product of real nonnegative Gram determinants).",
+      "correspondence": "The statement `‖(Uᴴ * V).det‖ ^ 2 ≤ (Uᴴ * U).det.re * (Vᴴ * V).det.re` for all m k and `U V : Matrix (Fin m) (Fin k) ℂ` is exactly Lemma 2. Gram determinants are real and nonnegative, so taking real parts is faithful. The source's boundary cases k = 0 and k > m are included by the unrestricted quantification over m and k, and the lemma has no hypotheses to drop.",
+      "definitions": "$U^*$ is the conjugate transpose; all other notions are standard.",
+      "hypotheses": "None.",
+      "reviewer": "site-review--kMWQhGbq0hQJCYqqd-uV6CMI08_A7J1IJd50jrz8hQ",
+      "scope": "Original curated target direct-c88a3f4293771882f5a4978f / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For all $m,k\\ge0$ and all $U,V\\in\\mathbb C^{m\\times k}$, $|\\det(U^*V)|^2\\le\\det(U^*U)\\,\\det(V^*V)$. The right side is a product of real nonnegative Gram determinants. The cases $k=0$ (all determinants equal $1$) and $k>m$ (all three vanish) are included."
+    },
+    "dependencies": "Cauchy-Binet identity for $\\det(U^*V)$ and the ordinary Cauchy-Schwarz inequality.",
+    "domains": "$m,k\\in\\mathbb N$; $U,V\\in\\mathbb C^{m\\times k}$.",
+    "nonvacuity": "Holds for all $U,V$; e.g. the stacked matrices in the proof of Theorem 1.",
+    "preparer": "site-publication-76ea39780584026521c01c299eb5e228903fdadd",
+    "reviewer": "site-review--kMWQhGbq0hQJCYqqd-uV6CMI08_A7J1IJd50jrz8hQ",
+    "source_sha256": "3e7384e7206275cac61a6260151e0e1ecbf6fbc5e64b7b1d2a580b3961234068",
+    "target_digest": "3ebce87ae5a5aeee9d6c76ef4aeaefed79c17f99f3ff046c93905d619359e4ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 70–73",
+    "path": "README.md",
+    "prior_credit": "Classical determinant form of Cauchy-Schwarz; the proof in the note is by Haobo Ma and Wenlin Zhang, via Cauchy-Binet.",
+    "revision": "76ea39780584026521c01c299eb5e228903fdadd",
+    "sha256": "3e7384e7206275cac61a6260151e0e1ecbf6fbc5e64b7b1d2a580b3961234068"
+  },
+  "source_digest": "3e7384e7206275cac61a6260151e0e1ecbf6fbc5e64b7b1d2a580b3961234068",
+  "sources": {
+    "README.md": {
+      "sha256": "3e7384e7206275cac61a6260151e0e1ecbf6fbc5e64b7b1d2a580b3961234068"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Lemma 2 (note.tex): for U, V ∈ ℂ^{m×k},\n-- |det(U*V)|^2 ≤ det(U*U) det(V*V).\n-- The Gram determinants det(U*U), det(V*V) are real and nonnegative; we use\n-- their real parts.\ndef wishpool_target_prop : Prop :=\n  ∀ (m k : ℕ) (U V : Matrix (Fin m) (Fin k) ℂ),\n    ‖(U.conjTranspose * V).det‖ ^ 2 ≤\n      ((U.conjTranspose * U).det).re * ((V.conjTranspose * V).det).re\n",
+    "state": "preparing",
+    "target_digest": "3ebce87ae5a5aeee9d6c76ef4aeaefed79c17f99f3ff046c93905d619359e4ff"
+  },
+  "target_id": "proposition"
+}
