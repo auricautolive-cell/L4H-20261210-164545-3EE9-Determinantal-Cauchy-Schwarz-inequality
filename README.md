@@ -1,3 +1,19 @@
+# Determinantal Cauchy-Schwarz inequality
+
+## Original statement
+
+For all $m,k\ge0$ and all $U,V\in\mathbb C^{m\times k}$, $|\det(U^*V)|^2\le\det(U^*U)\,\det(V^*V)$. The right side is a product of real nonnegative Gram determinants. The cases $k=0$ (all determinants equal $1$) and $k>m$ (all three vanish) are included.
+
+## Source or original work
+
+The cited manuscript, version 1.
+
+## Definitions and assumptions
+
+None.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
